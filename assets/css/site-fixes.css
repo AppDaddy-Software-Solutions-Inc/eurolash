@@ -1,0 +1,282 @@
+/* Hand-written fixes layered over the exported Elementor CSS. */
+
+/* Service tiles (call-to-action widgets): each tile's height follows its own
+   text, so at narrower widths, where the text wraps differently, tiles in the
+   same row end up different heights. The row already stretches its columns
+   to equal height; make each tile fill its column. */
+.e-con > .elementor-widget-call-to-action {
+	flex-grow: 1;
+}
+.elementor-widget-call-to-action > .elementor-cta {
+	height: 100%;
+}
+/* Same, for pages built with the older section/column layout, where the
+   column's widget wrapper packs its contents to the top. */
+.elementor-widget-wrap:has(> .elementor-widget-call-to-action:only-child) {
+	align-content: stretch;
+}
+
+/* Page heroes that were a flat grey overlay (some because their YouTube
+   background video was removed): give them the home page hero's studio photo,
+   with the same darkening and mobile crop (see .elementor-element-ec388fc in
+   post-7577.css). */
+.elementor-element.elementor-element-fcbb161,   /* blogs, blogs/2 */
+.elementor-element.elementor-element-6524d60,   /* frequently-asked-questions */
+.elementor-element.elementor-element-aaeda49,   /* kingston-lash-lift, kingston-nano-brows */
+.elementor-element.elementor-element-10d25bb,   /* kingston-permanent-lip-blush */
+.elementor-element.elementor-element-324527d,   /* kingston-eyelash-extensions */
+.elementor-element.elementor-element-d177218,   /* kingston-permanent-makeup */
+.elementor-element.elementor-element-073771b {  /* kingston-skin-rejuvenation, kingston-brow-shaping-tinting */
+	background-color: var(--e-global-color-secondary);
+}
+.elementor-element.elementor-element-fcbb161::before,
+.elementor-element.elementor-element-6524d60::before,
+.elementor-element.elementor-element-aaeda49::before,
+.elementor-element.elementor-element-10d25bb::before,
+.elementor-element.elementor-element-324527d::before,
+.elementor-element.elementor-element-d177218::before,
+.elementor-element.elementor-element-073771b::before {
+	background-image: url("../uploads/2023/11/Eurolash-Kingston-Ontario-Permaent-Makeup-Eyelash-Extensions.jpg");
+	background-position: center center;
+	background-size: cover;
+	filter: brightness(66%) contrast(102%);
+}
+
+/* what-is-the-permanent-lip-blush uses the older section layout, where the
+   overlay is a real element rather than ::before. Same recipe: the photo on
+   the overlay at half opacity over the pink base colour. */
+.elementor-element.elementor-element-7ea7b9e9 {
+	background-color: var(--e-global-color-secondary);
+}
+.elementor .elementor-element.elementor-element-7ea7b9e9 > .elementor-background-overlay {
+	background-image: url("../uploads/2023/11/Eurolash-Kingston-Ontario-Permaent-Makeup-Eyelash-Extensions.jpg");
+	background-position: center center;
+	background-size: cover;
+	filter: brightness(66%) contrast(102%);
+	opacity: 0.5;
+}
+
+/* Services page: one heading per service category above its row of tiles.
+   The headings reuse the page's script-over-serif heading styles. */
+.svc-cat-head {
+	--display: block;
+	--padding-top: 80px;
+	--padding-bottom: 0px;
+	--padding-left: 20px;
+	--padding-right: 20px;
+	scroll-margin-top: 80px;
+}
+@media (max-width: 767px) {
+	.svc-cat-head {
+		--padding-top: 50px;
+	}
+}
+
+/* Category pages: a row of photo tiles (the same images as that category's
+   tiles on the Our Services page), each jumping to its entry in the list
+   below. Styled after the Elementor call-to-action tiles. */
+.svc-tiles {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+	max-width: 1260px;
+	margin: 20px auto 0;
+	padding: 0 20px;
+}
+.svc-tiles .svc-tile {
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	gap: 10px;
+	min-height: 280px;
+	padding: 24px 20px;
+	overflow: hidden;
+	text-align: center;
+	color: #fff;
+	text-decoration: none;
+}
+.svc-tiles .svc-tile__bg {
+	position: absolute;
+	inset: 0;
+	background-size: cover;
+	background-position: center;
+	transition: transform 1.5s;
+}
+.svc-tiles .svc-tile::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+	background-color: #FFFFFF57;
+	transition: background-color 1.5s;
+}
+.svc-tiles .svc-tile:hover .svc-tile__bg,
+.svc-tiles .svc-tile:focus .svc-tile__bg {
+	transform: scale(1.2);
+}
+.svc-tiles .svc-tile:hover::after,
+.svc-tiles .svc-tile:focus::after {
+	background-color: transparent;
+}
+.svc-tiles .svc-tile__title,
+.svc-tiles .svc-tile__desc,
+.svc-tiles .svc-tile__cta {
+	position: relative;
+	z-index: 1;
+	font-family: "Poppins", Sans-serif;
+	text-shadow: 0 1px 6px rgba(0, 0, 0, .25);
+}
+.svc-tiles .svc-tile__title {
+	font-size: 22px;
+	font-weight: 600;
+	letter-spacing: 1px;
+	line-height: 1.25;
+}
+.svc-tiles .svc-tile__desc {
+	font-size: 15px;
+	font-weight: 300;
+	text-transform: capitalize;
+}
+.svc-tiles .svc-tile__cta {
+	margin-top: 6px;
+	padding: 8px 20px;
+	border: 2px solid #fff;
+	font-size: 14px;
+	font-weight: 500;
+	letter-spacing: 1px;
+}
+@media (max-width: 767px) {
+	.svc-tiles {
+		grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+	}
+	.svc-tiles .svc-tile {
+		min-height: 230px;
+	}
+	.svc-tiles .svc-tile:last-child:nth-child(odd) {
+		grid-column: 1 / -1;
+	}
+	.svc-tiles .svc-tile__title {
+		font-size: 19px;
+	}
+}
+
+/* Category pages (lash extensions, lash lift, brows, semi-permanent makeup,
+   skin): the list of bookable services, prices and booking links, generated
+   from the Mangomint menu. Styled to match the original Elementor entries. */
+.svc-list {
+	max-width: 640px;
+	margin: 0 auto;
+	padding: 20px 20px 80px;
+	text-align: center;
+	color: #312A26;
+}
+.svc-list .svc-list__note {
+	font-family: "Poppins", Sans-serif;
+	font-size: 14px;
+	font-weight: 300;
+	margin: 0 0 10px;
+	color: #6b605b;
+}
+.svc-list .svc-item {
+	padding: 40px 0;
+	border-bottom: 1px solid var(--e-global-color-secondary);
+	scroll-margin-top: 100px;
+}
+.svc-list .svc-item:last-child {
+	border-bottom: 0;
+}
+.svc-list .svc-item__title {
+	font-family: "Prata", Sans-serif;
+	font-size: 30px;
+	font-weight: 100;
+	line-height: 1.25;
+	letter-spacing: -1.2px;
+	text-transform: uppercase;
+	color: #312A26;
+	margin: 0 0 18px;
+}
+.svc-list .svc-item__desc {
+	font-family: "Prata", Sans-serif;
+	font-size: 16px;
+	line-height: 23px;
+	margin: 0 0 18px;
+}
+.svc-list .svc-item__prices {
+	list-style: none;
+	margin: 0 auto 24px;
+	padding: 0;
+	max-width: 360px;
+	font-family: "Poppins", Sans-serif;
+	font-size: 14px;
+	font-weight: 300;
+}
+.svc-list .svc-item__prices li {
+	display: flex;
+	justify-content: space-between;
+	gap: 16px;
+	padding: 5px 0;
+	border-bottom: 1px dotted #d8c9c5;
+}
+.svc-list .svc-item__prices li span:last-child {
+	font-weight: 500;
+	white-space: nowrap;
+}
+.svc-list .svc-item__book {
+	display: inline-block;
+	padding: 12px 24px;
+	background-color: var(--e-global-color-secondary);
+	color: #fff;
+	font-family: "Poppins", Sans-serif;
+	font-size: 16px;
+	font-weight: 300;
+	letter-spacing: 1.9px;
+	text-decoration: none;
+	transition: transform .3s;
+}
+.svc-list .svc-item__book:hover,
+.svc-list .svc-item__book:focus {
+	color: #fff;
+	transform: scale(1.05);
+}
+.svc-list .svc-item__more {
+	display: block;
+	margin-top: 14px;
+	font-family: "Poppins", Sans-serif;
+	font-size: 14px;
+	color: #312A26;
+	text-decoration: underline;
+}
+@media (max-width: 767px) {
+	.svc-list .svc-item__title {
+		font-size: 26px;
+	}
+	.svc-list .svc-item__desc {
+		font-size: 15px;
+	}
+}
+
+/* FAQ hero heading was dark grey, which reads poorly over the photo. */
+.elementor .elementor-element.elementor-element-47dabd9 .elementor-heading-title {
+	color: #fff;
+}
+
+/* The header is transparent at the top of the page, with white nav links,
+   and relies on a hero image sitting underneath it. Pages without one (blog
+   articles, author/category listings, legal pages, About Us, 404) are marked
+   with body.solid-header and get the dark bar the header shows on scroll. */
+body.solid-header .elementor-location-header .elementor-element.elementor-element-e6c998f {
+	background-color: #5F5F5FE3;
+}
+
+@media (max-width: 767px) {
+	.elementor-element.elementor-element-fcbb161::before,
+	.elementor-element.elementor-element-6524d60::before,
+	.elementor-element.elementor-element-aaeda49::before,
+	.elementor-element.elementor-element-10d25bb::before,
+	.elementor-element.elementor-element-324527d::before,
+	.elementor-element.elementor-element-d177218::before,
+	.elementor-element.elementor-element-073771b::before,
+	.elementor .elementor-element.elementor-element-7ea7b9e9 > .elementor-background-overlay {
+		background-image: url("../uploads/2024/08/Eurolash-Kingston-Ontario-Permaent-Makeup-Eyelash-Extensions.jpg");
+	}
+}

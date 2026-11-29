@@ -26,6 +26,23 @@ demand — so they were collected by reading the chunk map out of
 `webpack.runtime.min.js`. They are what drive the background videos, toggles,
 carousels and nav menu; do not prune them as "unreferenced".
 
+## Services and photos
+
+Services are organised in three levels: the 5 category tiles on the home and
+About pages, every headline service on `permanent-makeup-lash-services/`, and
+one page per category (`kingston-eyelash-extensions/`, `kingston-lash-lift/`,
+`kingston-brow-shaping-tinting/`, `kingston-permanent-makeup/`,
+`kingston-skin-rejuvenation/`) listing every bookable service with prices
+copied from the Mangomint booking menu. Prices are not synced automatically.
+
+Service photos go in `assets/uploads/services/` as `<slug>.jpg` (service
+tiles) or `category-<slug>.jpg` (home/About tiles). A tile shows a stand-in
+photo until its file exists. After adding photos, run
+`python tools/sync-our-work.py` to put them in each category page's
+"Our Work" gallery.
+
+Hand-written CSS fixes live in `assets/css/site-fixes.css`, linked from every page.
+
 ## What was removed
 
 Only WordPress plumbing that produced no visible output:
